@@ -1,0 +1,31 @@
+VEILBOUND v12.12 OPERATIVE SYSTEMS + FULL RESOURCE STATIC VALIDATION
+
+Result: STATIC_VALIDATION_OK
+Errors: 0
+
+Resources:
+- JSON resources: 60
+- Loot tables: 11
+- City NBT variants: 5
+- Chests per city: 41
+
+Retained city template statistics:
+1: 1,047,049 blocks; 70 palette states; 57 unique block IDs; 932 stairs
+2: 1,032,991 blocks; 74 palette states; 60 unique block IDs; 864 stairs
+3: 1,082,394 blocks; 65 palette states; 54 unique block IDs; 972 stairs
+4: 1,014,425 blocks; 60 palette states; 49 unique block IDs; 839 stairs
+5: 1,064,114 blocks; 66 palette states; 54 unique block IDs; 986 stairs
+
+Additional v12.12 checks:
+- Tablet item and four screen tabs
+- Legacy UI redirection and removal of J/G shortcuts
+- Numeric class ID compatibility and ability migration
+- Medic field radius and optional armor-slot validation
+- Infected Operative model, texture, pose, Speed II trigger, evasion and non-attacking behavior
+- One-per-wave spawn probability logic
+- Java source brace/lexical checks for changed files
+
+NOT VERIFIED:
+- Full Forge/Gradle compilation in this environment
+- Runtime test in Minecraft
+- External armor item IDs (must be configured for the chosen installed armor pack)

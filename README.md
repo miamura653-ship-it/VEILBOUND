@@ -1,49 +1,30 @@
 # VEILBOUND 1.3.2
 
-**Current source release: v12.11 — City Architecture Rebuild**
+**Current release: v12.12 — Operative Systems Rework**
 
-Minecraft 1.20.1 · Forge 47.4.32 · JDK 17 · Gradle 8.10.2
+Minecraft 1.20.1 · Forge 47.4.32 · Java 17 · Gradle 8.10.2
 
-## Current source files
+## v12.12 highlights
 
-- `generate_city_templates.py` — deterministic city generator; writes all five NBT templates.
-- `VALIDATE_V12_11.py` — validates resources, city NBT, chests, stair directions and continuous gable roof skins.
-- `BUILD_VEILBOUND_V12_11.bat` / `VEILBOUND_BUILD_V12_11.ps1` — isolated Windows build launcher.
+- Field Tablet is the single UI entry point for operation status, history, specialization, progression and support abilities.
+- Four support roles: Defender, Medic, Scout and Engineer. Class numeric IDs remain compatible with v12.11 saves.
+- Medic healing field has a 14-block base radius and scales with progression upgrades.
+- New non-attacking Infected Operative: crouched movement, custom texture, Speed II on sighting a player and evasive movement.
+- At most one Infected Operative can be selected per wave; chance scales by act up to 22%.
+- Optional Medic armor bridge accepts exact external ArmorItem IDs in the save's serverconfig file.
+- City NBT and world generation from v12.11 are preserved.
 
-## v12.11 city
+## Build and validate
 
-- Five city variants, each 192×72×192 blocks.
-- 28 buildings, 12 POIs and exactly 41 real loot chests per variant.
-- Continuous stepped gable roof surfaces and closed triangular end walls, checked after NBT serialization and 3:2 scaling.
-- Industrial roofs use sealed decks with recessed clerestory skylights.
-- Mansard roofs use capped 3×3 access huts and continuous parapets.
-- Supported canopies and bay windows; terrain-following rubble.
-- Alternating stairwell flights with facing checks.
+The v12.12 Windows builder is `BUILD_VEILBOUND_V12_12.bat`. Run `python VALIDATE_V12_12.py` first and continue only when it prints `STATIC_VALIDATION_OK`.
 
-Monster models, textures and Java attack animation code are retained from the v12.9/v12.10 baseline.
+Static validation passed: 60 JSON resources, 11 loot tables, five city NBT variants, 41 chests per variant, zero reported errors.
 
-## Rebuild and validate
-
-From the repository root:
-
-```powershell
-python -m pip install pillow
-python -m py_compile generate_city_templates.py VALIDATE_V12_11.py
-python generate_city_templates.py
-python VALIDATE_V12_11.py
-```
-
-Continue only when the validator prints `STATIC_VALIDATION_OK`, then run `BUILD_VEILBOUND_V12_11.bat`.
-
-Generated NBT files are intentionally reproducible from the Python generator and are not committed as 15 MB binary files. The PNG textures are present in the downloadable full-source archive; the GitHub connector cannot directly attach binary release assets. The repository currently stores the generator, validator, build launcher and release docs, not the complete Java/resources tree.
+**Limitations:** The current repository contains the release documentation and v12.11 city generator, but not every v12.12 Java/resource binary. The full v12.12 source patch is attached in the related ChatGPT conversation. The GitHub connector does not expose binary Release Asset uploads. Forge compilation and Minecraft runtime testing still need to be completed locally with Java 17.
 
 ## Release documentation
 
-- [v12.11 release notes](docs/RELEASE_NOTES_V12_11_RU.md)
-- [City architecture audit](docs/CITY_ARCHITECTURE_AUDIT_V12_11.md)
-- [In-game city checklist](docs/CITY_TEST_CHECKLIST_V12_11_RU.md)
-- [Static validation](docs/V12_11_STATIC_VALIDATION.txt)
-- [NBT SHA-256 manifest](docs/NBT_SHA256_V12_11.txt)
-- [Release status](docs/RELEASE_STATUS_V12_11_RU.md)
-
-Static validation does not replace Minecraft runtime testing. Test in a new world or ungenerated chunks before replacing an existing profile or save.
+- [v12.12 release notes](docs/RELEASE_NOTES_V12_12_RU.md)
+- [v12.12 test checklist](docs/V12_12_TEST_CHECKLIST_RU.md)
+- [v12.12 static validation](docs/V12_12_STATIC_VALIDATION.txt)
+- [Patch contents](docs/V12_12_PATCH_CONTENTS.md)

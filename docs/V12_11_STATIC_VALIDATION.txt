@@ -1,0 +1,12 @@
+VEILBOUND v12.11 FULL RESOURCE + ARCHITECTURE STATIC VALIDATION:
+  json_files: 58
+  loot_tables: 11
+  city_variants: 5
+  chests_per_city: 41
+  ruined_city_1.nbt: {'blocks': 1047049, 'palette': 70, 'unique_blocks': 57, 'doors': 47, 'stairs': 932, 'stair_facings': {'north': 602, 'south': 330}, 'support_fittings': {'iron_bars': 79, 'fence': 1644, 'chains': 5, 'rods': 27, 'lanterns': 171}, 'top_y': 46}
+  ruined_city_2.nbt: {'blocks': 1032991, 'palette': 74, 'unique_blocks': 60, 'doors': 41, 'stairs': 864, 'stair_facings': {'north': 516, 'south': 348}, 'support_fittings': {'iron_bars': 68, 'fence': 1558, 'chains': 8, 'rods': 19, 'lanterns': 143}, 'top_y': 45}
+  ruined_city_3.nbt: {'blocks': 1082394, 'palette': 65, 'unique_blocks': 54, 'doors': 45, 'stairs': 972, 'stair_facings': {'north': 594, 'south': 378}, 'support_fittings': {'iron_bars': 78, 'fence': 1666, 'chains': 7, 'rods': 29, 'lanterns': 146}, 'top_y': 48}
+  ruined_city_4.nbt: {'blocks': 1014425, 'palette': 60, 'unique_blocks': 49, 'doors': 40, 'stairs': 839, 'stair_facings': {'north': 497, 'south': 342}, 'support_fittings': {'iron_bars': 48, 'fence': 1501, 'chains': 7, 'rods': 23, 'lanterns': 143}, 'top_y': 45}
+  ruined_city_5.nbt: {'blocks': 1064114, 'palette': 66, 'unique_blocks': 54, 'doors': 43, 'stairs': 986, 'stair_facings': {'north': 608, 'south': 378}, 'support_fittings': {'iron_bars': 93, 'fence': 1636, 'chains': 5, 'rods': 17, 'lanterns': 148}, 'top_y': 47}
+  errors: 0
+STATIC_VALIDATION_OK

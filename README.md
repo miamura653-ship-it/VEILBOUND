@@ -1,33 +1,49 @@
 # VEILBOUND 1.3.2
 
-**Актуальная версия проекта: v12.10 — City Architecture Rework**
+**Current source release: v12.11 — City Architecture Rebuild**
 
 Minecraft 1.20.1 · Forge 47.4.32 · JDK 17 · Gradle 8.10.2
 
-## Текущее состояние
+## Current source files
 
-- Пять NBT-вариантов города: 192×72×192.
-- 28 зданий и 41 контейнер в каждом варианте.
-- Сплошной настил под крышами и проверка фасадов.
-- Лестничные шахты с чередующимися маршами и проверкой направления каждой ступени.
-- Проверка опор балконов, пожарных лестниц, ограждений, фонарей, цепей и молниеотводов.
-- Модели, текстуры и Java-анимации монстров сохранены из проверенной v12.9.
+- `generate_city_templates.py` — deterministic city generator; writes all five NBT templates.
+- `VALIDATE_V12_11.py` — validates resources, city NBT, chests, stair directions and continuous gable roof skins.
+- `BUILD_VEILBOUND_V12_11.bat` / `VEILBOUND_BUILD_V12_11.ps1` — isolated Windows build launcher.
 
-## Документация
+## v12.11 city
 
-- [Релиз v12.10 и изменения](docs/RELEASE_NOTES_V12_10_RU.md)
-- [Аудит городской архитектуры](docs/CITY_SUPPORT_AUDIT_V12_10.md)
-- [Игровой чек-лист города](docs/CITY_TEST_CHECKLIST_V12_10_RU.md)
-- [Состояние и ограничения релиза](docs/RELEASE_STATUS_V12_10_RU.md)
+- Five city variants, each 192×72×192 blocks.
+- 28 buildings, 12 POIs and exactly 41 real loot chests per variant.
+- Continuous stepped gable roof surfaces and closed triangular end walls, checked after NBT serialization and 3:2 scaling.
+- Industrial roofs use sealed decks with recessed clerestory skylights.
+- Mansard roofs use capped 3×3 access huts and continuous parapets.
+- Supported canopies and bay windows; terrain-following rubble.
+- Alternating stairwell flights with facing checks.
 
-## Сборка полного исходного проекта
+Monster models, textures and Java attack animation code are retained from the v12.9/v12.10 baseline.
 
-В полной сборке v12.10 используются `BUILD_VEILBOUND_V12_10.bat` и `VEILBOUND_BUILD_V12_10.ps1`.
+## Rebuild and validate
 
-Перед сборкой:
-1. `python -m py_compile generate_city_templates.py VALIDATE_V12_10.py`
-2. `python generate_city_templates.py`
-3. `python VALIDATE_V12_10.py`
-4. Запустить `BUILD_VEILBOUND_V12_10.bat` и проверить `BUILD SUCCESSFUL`.
+From the repository root:
 
-Полная сборка проекта включает Java-исходники, ресурсы, NBT-шаблоны и скрипты. Текущий репозиторий пока содержит индекс релиза и документацию; бинарный ZIP проекта/NBT/PNG ещё не прикреплён как GitHub Release Asset. Статическая проверка не заменяет тестирование в Minecraft. Для проверки города используй новый мир или новые чанки.
+```powershell
+python -m pip install pillow
+python -m py_compile generate_city_templates.py VALIDATE_V12_11.py
+python generate_city_templates.py
+python VALIDATE_V12_11.py
+```
+
+Continue only when the validator prints `STATIC_VALIDATION_OK`, then run `BUILD_VEILBOUND_V12_11.bat`.
+
+Generated NBT files are intentionally reproducible from the Python generator and are not committed as 15 MB binary files. The PNG textures are present in the downloadable full-source archive; the GitHub connector cannot directly attach binary release assets. The repository currently stores the generator, validator, build launcher and release docs, not the complete Java/resources tree.
+
+## Release documentation
+
+- [v12.11 release notes](docs/RELEASE_NOTES_V12_11_RU.md)
+- [City architecture audit](docs/CITY_ARCHITECTURE_AUDIT_V12_11.md)
+- [In-game city checklist](docs/CITY_TEST_CHECKLIST_V12_11_RU.md)
+- [Static validation](docs/V12_11_STATIC_VALIDATION.txt)
+- [NBT SHA-256 manifest](docs/NBT_SHA256_V12_11.txt)
+- [Release status](docs/RELEASE_STATUS_V12_11_RU.md)
+
+Static validation does not replace Minecraft runtime testing. Test in a new world or ungenerated chunks before replacing an existing profile or save.
